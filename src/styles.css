@@ -1,0 +1,426 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 30px;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+/* Стили для загрузки файла */
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto 30px;
+    padding: 12px;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #f9f9f9;
+}
+
+input[type="file"]:hover {
+    border-color: #667eea;
+    background: #f0f0ff;
+}
+
+
+/* Контейнеры для изображений */
+
+.image-container {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.image-container.hidden {
+    display: none !important;
+}
+
+.image-container::before {
+    content: '📷';
+    position: absolute;
+    font-size: 48px;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+.image-container img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Заголовки для контейнеров */
+
+.image-container:first-of-type::after {
+    content: 'Оригинальное изображение';
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    font-size: 12px;
+    color: #666;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.image-container:last-of-type::after {
+    content: 'Обрезанное изображение';
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    font-size: 12px;
+    color: #666;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+
+/* Стили для кнопок */
+
+button {
+    margin: 10px;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-trim {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-trim:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-trim:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn-save-result {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.btn-save-result:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+}
+
+.btn-save-result:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* Группа кнопок */
+
+.container>div:has(button) {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+/* Адаптивность */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+        margin: 5px;
+    }
+    .image-container {
+        min-height: 200px;
+        padding: 15px;
+    }
+    .image-container img {
+        max-height: 250px;
+    }
+}
+
+
+/* Анимация загрузки */
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.image-container:has(img[src=""])::before {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+
+/* Стили для Cropper.js (переопределение, если нужно) */
+
+.cropper-view-box,
+.cropper-face {
+    border-radius: 0;
+}
+
+.cropper-line {
+    background-color: #667eea;
+}
+
+.cropper-point {
+    background-color: #667eea;
+}
+
+.cropper-dashed {
+    border-color: #fff;
+    opacity: 0.5;
+}
+
+
+/* Стили для сообщений об ошибках */
+
+.error-message {
+    background: #f44336;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    text-align: center;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+
+/* Стили для успешных операций */
+
+.success-message {
+    background: #4caf50;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    text-align: center;
+    animation: slideIn 0.3s ease-out;
+}
+
+
+/* Разделитель */
+
+.separator {
+    text-align: center;
+    margin: 20px 0;
+    position: relative;
+}
+
+.separator::before,
+.separator::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #ddd, transparent);
+}
+
+.separator::before {
+    left: 0;
+}
+
+.separator::after {
+    right: 0;
+}
+
+.separator span {
+    background: white;
+    padding: 0 15px;
+    color: #999;
+    font-size: 14px;
+}
+
+
+/* Скрытые элементы */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* Контейнеры изображений по умолчанию скрыты */
+
+.image-container {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+
+/* Когда контейнер не скрыт, показываем с анимацией */
+
+.image-container:not(.hidden) {
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Плейсхолдеры для пустых контейнеров */
+
+.image-container.empty::before {
+    content: '📷 Изображение не загружено';
+    position: absolute;
+    font-size: 16px;
+    color: #999;
+    text-align: center;
+    pointer-events: none;
+}
+
+
+/* Когда есть изображение, убираем плейсхолдер */
+
+.image-container:has(img:not([src=""]):not([src="#"]))::before {
+    content: '';
+}
+
+
+/* Стили для изображений */
+
+.image-container img {
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Подписи для контейнеров */
+
+.image-container::after {
+    position: absolute;
+    bottom: 10px;
+    left: 20px;
+    font-size: 12px;
+    color: #666;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    z-index: 2;
+}
+
+
+/* Разные подписи для разных контейнеров */
+
+#originalImageContainer::after {
+    content: 'Оригинальное изображение';
+}
+
+#croppedImageContainer::after {
+    content: 'Обрезанное изображение';
+}
